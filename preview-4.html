@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reloj de Orientación V2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#bb2222;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+#hora{
+    font-family:'Orbitron', monospace;
+    font-size:11rem;
+    letter-spacing:.08em;
+    text-shadow:0 0 8px rgba(255,0,0,.35);
+}
+
+#dia{
+    font-family:'Arial Black', Arial, sans-serif;
+    font-size:6rem;
+    margin-top:20px;
+}
+
+#fecha{
+    font-family:Arial, sans-serif;
+    font-weight:bold;
+    font-size:2.8rem;
+    margin-top:10px;
+}
+
+#linea{
+    width:55%;
+    height:2px;
+    background:#661111;
+    margin:35px 0;
+}
+
+#casa{
+    font-family:Verdana, sans-serif;
+    font-size:2.8rem;
+    font-weight:bold;
+}
+
+#momento{
+    font-family:Verdana, sans-serif;
+    font-size:2.2rem;
+    margin-top:12px;
+}
+
+.noche{ color:#771111; }
+</style>
+</head>
+<body>
+<div id="hora"></div>
+<div id="dia"></div>
+<div id="fecha"></div>
+<div id="linea"></div>
+<div id="casa">ESTÁS EN CASA</div>
+<div id="momento"></div>
+
+<script>
+const dias=["DOMINGO","LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];
+const meses=["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+
+function actualizar(){
+ const a=new Date();
+ let h=a.getHours();
+ const m=String(a.getMinutes()).padStart(2,"0");
+ const ampm=h>=12?"PM":"AM";
+ h=h%12||12;
+
+ hora.textContent=`${h}:${m} ${ampm}`;
+ dia.textContent=dias[a.getDay()];
+ fecha.textContent=`${a.getDate()} DE ${meses[a.getMonth()]} DE ${a.getFullYear()}`;
+
+ const h24=a.getHours();
+ momento.textContent=(h24>=6&&h24<12)?"ES DE MAÑANA":
+                     (h24>=12&&h24<18)?"ES DE TARDE":"ES DE NOCHE";
+
+ document.body.classList.toggle("noche", h24>=22 || h24<6);
+}
+actualizar();
+setInterval(actualizar,1000);
+</script>
+</body>
+</html>
